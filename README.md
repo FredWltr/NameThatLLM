@@ -84,33 +84,38 @@ Use the [shared split CSV](dataset/part2_split.csv) for each model. Join it to t
 - [x] Tested TF-IDF with unigrams and bigrams to see if word choice helps identify LLMs. - Zak Saylors
 - [x] Removed different groups of features to see which ones mattered most. Punctuation had the biggest impact. - Zak Saylors
 - [x] Combined writing-style features with TF-IDF, improving balanced accuracy from 30.94% to 31.35%. - Zak Saylors
-
+- [x] Added the word CNN and the three-branch CNN, and saved the three-branch model weights and preprocessing files. - Fred Walter
+- [x] Tested character n-grams on the shared validation folds. - Isaac Christensen
+- [x] Combined character n-grams with writing-style features, compared company-based models and ensembles, and analyzed which LLMs were confused. - Zachary Saylors
+- [x] Compared validation predictions by paragraph length and added a table and chart. - Jeffery Hatch
 
 ### Current validation results
 
 These are mean scores across the three validation folds.
 
 | Model | Features | Balanced accuracy | Macro F1 |
-|---|---:|---:|---:|
+|---|---|---:|---:|
 | Most frequent guess | N/A | 5.6% | 0.6% |
-| Logistic regression | 9 | 25.9% | 23.8% |
-| Logistic regression | 63 | 31.0% | 30.2% |
-| Regular MLP | 9 | 24.9% | 22.6% |
-| Regular MLP | 63 | 26.2% | 25.4% |
-| Company-guided MLP | 9 | 23.9% | 21.1% |
-| Company-guided MLP | 63 | 26.6% | 25.5% |
+| Logistic regression | 9 | 25.8% | 23.7% |
+| Logistic regression | 63 | 30.9% | 30.2% |
+| Regular MLP | 9 | 23.2% | 20.8% |
+| Regular MLP | 63 | 25.5% | 24.4% |
+| Company-guided MLP | 9 | 25.4% | 23.2% |
+| Company-guided MLP | 63 | 26.9% | 25.8% |
+| Logistic regression | 63 plus character n-grams | 33.62% | 33.01% |
+| Ensemble | 63 plus character n-grams | 33.76% | 33.17% |
 
-The expanded features improved average validation scores for all three classifiers. Logistic regression performed best. Its balanced accuracy improved in all three folds.
+The expanded features helped all three classifiers. The ensemble scored only 0.14 percentage points higher in balanced accuracy than logistic regression with character n-grams.
+
+The 63-feature logistic regression did better on longer paragraphs: 27.1% balanced accuracy for under 80 words, 30.1% for 80-139 words, and 35.1% for 140 or more.
 
 The MLP validation folds also guide early stopping, so these are development scores.
 
 ### What we need to finish
 
-- [x] Compare text features, such as word and character TF-IDF, against the nine- and 63-feature models.
-- [x] Test SVM with the 63 features. - Zak
-- [ ] Compare remaining models on the shared folds and choose the final approach using validation scores.
-- [x] Analyze classification errors and whether longer paragraphs are easier to classify. - Zak
-- [ ] Fit the chosen model on all training rows and evaluate it on the final test split.
-- [ ] Finish the notebook's explanations, findings, and limitations.
+- [ ] Check that the CNN runs in a fresh environment and loads the intended saved weights.
+- [ ] Choose the final model using the shared validation scores.
+- [ ] Fit the chosen model on all training rows and evaluate it once on the reserved test prompts.
+- [ ] Finish the notebook's explanations, findings, and limitations. Use the same final scores in the notebook, README, and slides.
 - [ ] Prepare a 15 to 20 minute presentation with participation from every team member.
 - [ ] Upload the final notebook, slides, and recording (if online) to the team Drive folder before midnight on December 4.
