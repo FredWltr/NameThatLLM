@@ -86,10 +86,12 @@ Use the [shared split CSV](dataset/part2_split.csv) for each model. Join it to t
 - [x] Combined writing-style features with TF-IDF, improving balanced accuracy from 30.94% to 31.35%. - Zak Saylors
 - [x] Added the word CNN and the three-branch CNN, and saved the three-branch model weights and preprocessing files. - Fred Walter
 - [x] Tested character n-grams on the shared validation folds. - Isaac Christensen
-- [x] Combined character n-grams with writing-style features, compared company-based models and ensembles, and analyzed which LLMs were confused. - Zachary Saylors
+- [x] Combined character n-grams with writing-style features, evaluated different feature weights, and analyzed which LLMs were confused. - Zak Saylors
 - [x] Compared validation predictions by paragraph length and added a table and chart. - Jeffery Hatch
 - [x] Chose the final model using the shared validation scores.
 - [x] Trained the final model on all 120 training prompts and evaluated it on the 30 reserved prompts. - Jeffery Hatch
+- [x] Check that the CNN runs in a fresh environment and loads the intended saved weights.
+- [x] Fit the chosen model on all training rows and evaluate it once on the reserved test prompts.
 
 ### Current validation results
 
@@ -98,16 +100,16 @@ These are mean scores across the three validation folds.
 | Model | Features | Balanced accuracy | Macro F1 |
 |---|---|---:|---:|
 | Most frequent guess | N/A | 5.6% | 0.6% |
-| Logistic regression | 9 | 25.8% | 23.7% |
-| Logistic regression | 63 | 30.9% | 30.2% |
-| Regular MLP | 9 | 23.2% | 20.8% |
-| Regular MLP | 63 | 25.5% | 24.4% |
-| Company-guided MLP | 9 | 25.4% | 23.2% |
-| Company-guided MLP | 63 | 26.9% | 25.8% |
-| Logistic regression | 63 plus character n-grams | 33.62% | 33.01% |
-| Ensemble | 63 plus character n-grams | 33.76% | 33.17% |
+| Logistic regression | 9 | 25.9% | 23.8% |
+| Logistic regression | 63 | 31.0% | 30.2% |
+| Regular MLP | 9 | 23.5% | 21.4% |
+| Regular MLP | 63 | 25.0% | 23.9% |
+| Company-guided MLP | 9 | 25.3% | 23.1% |
+| Company-guided MLP | 63 | 26.5% | 25.2% |
+| Logistic regression | 63 plus character n-grams | 33.39% | 32.82% |
 
-The expanded features helped all three classifiers. The ensemble scored only 0.14 percentage points higher in balanced accuracy than logistic regression with character n-grams.
+
+The expanded features helped all three classifiers.
 
 The 63-feature logistic regression did better on longer paragraphs: 27.1% balanced accuracy for under 80 words, 30.1% for 80-139 words, and 35.1% for 140 or more.
 
@@ -115,13 +117,12 @@ The MLP validation folds also guide early stopping, so these are development sco
 
 ### Final test results
 
-We chose logistic regression with 63 writing-style features and character n-grams because it was simpler than the ensemble and only 0.14 percentage points behind it in validation. On the 30 reserved prompts, it identified 178 of 540 paragraphs correctly: 32.96% balanced accuracy and 32.06% macro F1.
+We selected logistic regression with 63 writing-style features and character-level TF-IDF weighted by a factor of 4 because it achieved the highest mean balanced accuracy among the configurations evaluated in the final notebook.
 
+On the 30 reserved prompts, it identified 178 of 540 paragraphs correctly, achieving 32.96% balanced accuracy and 32.06% macro F1.
 
 ### What we need to finish
 
-- [ ] Check that the CNN runs in a fresh environment and loads the intended saved weights.
-- [ ] Fit the chosen model on all training rows and evaluate it once on the reserved test prompts.
 - [ ] Finish the notebook's explanations, findings, and limitations. Use the same final scores in the notebook, README, and slides.
 - [ ] Prepare a 15 to 20 minute presentation with participation from every team member.
 - [ ] Upload the final notebook, slides, and recording (if online) to the team Drive folder before midnight on December 4.
