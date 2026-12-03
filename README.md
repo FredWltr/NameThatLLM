@@ -88,6 +88,8 @@ Use the [shared split CSV](dataset/part2_split.csv) for each model. Join it to t
 - [x] Tested character n-grams on the shared validation folds. - Isaac Christensen
 - [x] Combined character n-grams with writing-style features, compared company-based models and ensembles, and analyzed which LLMs were confused. - Zachary Saylors
 - [x] Compared validation predictions by paragraph length and added a table and chart. - Jeffery Hatch
+- [x] Chose the final model using the shared validation scores.
+- [x] Trained the final model on all 120 training prompts and evaluated it on the 30 reserved prompts. - Jeffery Hatch
 
 ### Current validation results
 
@@ -111,10 +113,14 @@ The 63-feature logistic regression did better on longer paragraphs: 27.1% balanc
 
 The MLP validation folds also guide early stopping, so these are development scores.
 
+### Final test results
+
+We chose logistic regression with 63 writing-style features and character n-grams because it was simpler than the ensemble and only 0.14 percentage points behind it in validation. On the 30 reserved prompts, it identified 178 of 540 paragraphs correctly: 32.96% balanced accuracy and 32.06% macro F1.
+
+
 ### What we need to finish
 
 - [ ] Check that the CNN runs in a fresh environment and loads the intended saved weights.
-- [ ] Choose the final model using the shared validation scores.
 - [ ] Fit the chosen model on all training rows and evaluate it once on the reserved test prompts.
 - [ ] Finish the notebook's explanations, findings, and limitations. Use the same final scores in the notebook, README, and slides.
 - [ ] Prepare a 15 to 20 minute presentation with participation from every team member.
