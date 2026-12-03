@@ -64,7 +64,7 @@ We could also use accuracy and macro F1 to evaluate the results and compare them
 
 ## Part 2: Model and presentation
 
-Open the [Part 2 notebook](NameThatLLM_Part2_Baseline.ipynb) with the same Python kernel as Part 1 and run all cells. If you're setting up a fresh environment, install the packages with `python -m pip install -r requirements-part2-baseline.txt`.
+Open the [Part 2 notebook](NameThatLLM_Part2_v2.ipynb) with the same Python kernel as Part 1 and run all cells. If you're setting up a fresh environment, install the packages with `python -m pip install -r requirements-part2-baseline.txt`.
 
 Use the [shared split CSV](dataset/part2_split.csv) for each model. Join it to the data by `id` and use `validation_fold` on the training rows. Compare models using balanced accuracy and macro F1.
 
@@ -83,7 +83,7 @@ Use the [shared split CSV](dataset/part2_split.csv) for each model. Join it to t
 - [x] Tested Random Forest with the 63 features and tried different settings to improve accuracy. - Zak Saylors
 - [x] Tested TF-IDF with unigrams and bigrams to see if word choice helps identify LLMs. - Zak Saylors
 - [x] Removed different groups of features to see which ones mattered most. Punctuation had the biggest impact. - Zak Saylors
-- [x] Combined writing-style features with TF-IDF, improving balanced accuracy from 30.94% to 31.35%. - Zak Saylors
+- [x] Combined writing-style features with TF-IDF, improving balanced accuracy from 30.98% to 31.63%. - Zak Saylors
 - [x] Added the word CNN and the three-branch CNN, and saved the three-branch model weights and preprocessing files. - Fred Walter
 - [x] Tested character n-grams on the shared validation folds. - Isaac Christensen
 - [x] Combined character n-grams with writing-style features, evaluated different feature weights, and analyzed which LLMs were confused. - Zak Saylors
